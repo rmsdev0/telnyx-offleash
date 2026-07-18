@@ -167,11 +167,11 @@ Select an engine with `STT_ENGINE` and a specific model with `STT_MODEL` (blank 
 
 ### LLM - Telnyx Inference, OpenAI-compatible (default: moonshotai/Kimi-K2.5)
 
-Kimi-K2.5 (non-reasoning; `enable_thinking` is disabled in code for latency) is Telnyx's explicit real-time-voice recommendation - keep it unless you have a reason. Levers, via `LLM_MODEL`:
+Kimi-K2.5 (non-reasoning; `enable_thinking` is disabled in code for latency) is the benchmarked project default. Telnyx currently recommends Kimi-K2.6 for voice AI. Levers, via `LLM_MODEL`:
 
-- `moonshotai/Kimi-K2.6` - newer Moonshot model; a drop-in upgrade from the K2.5 default.
-- `MiniMaxAI/MiniMax-M2.7` - cheaper, still strong; pick this to optimize spend.
-- `zai-org/GLM-5.1-FP8` - highest intelligence, but heavier/slower; only worth the latency cost if a use case needs deep reasoning.
+- `moonshotai/Kimi-K2.6` - Telnyx's current recommendation for highest-intelligence voice AI; `enable_thinking` remains disabled for latency.
+- `MiniMaxAI/MiniMax-M3-MXFP8` - Telnyx's lowest-cost option while maintaining high intelligence; pick this to optimize spend.
+- `zai-org/GLM-5.2` - optimized for coding and reasoning with a 1M-token context window; Telnyx especially recommends it for function calling.
 
 Model IDs are the ones the account's `GET /v2/ai/models` actually returns; verify availability there if you pin a different one.
 
